@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0a10;
+  --bg-obsidian-soft: #111019;
+  --bg-recessed: #0c0b12;
+  --bg-control: #151320;
+  --bg-violet-deep: #7c5cd6;
+  --bg-violet-wash: #a486ee;
+  --border-plate: rgba(196, 176, 248, 0.15);
+  --border-plate-hover: rgba(164, 134, 238, 0.45);
+  --border-recessed: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f5f7;
+  --text-muted: #9a96ad;
+  --prism-cobalt: #3b82f6;
+  --prism-lime: #3df57b;
+  --prism-coral: #ff6b4a;
+  --prism-magenta: #ff5fa2;
+  --prism-lavender: #cbb8f9;
+}
+
+@theme inline {
+  --color-obsidian: var(--bg-obsidian);
+  --color-obsidian-soft: var(--bg-obsidian-soft);
+  --color-violet-deep: var(--bg-violet-deep);
+  --color-violet-wash: var(--bg-violet-wash);
+  --color-prism-cobalt: var(--prism-cobalt);
+  --color-prism-lime: var(--prism-lime);
+  --color-prism-coral: var(--prism-coral);
+  --color-prism-magenta: var(--prism-magenta);
+  --color-prism-lavender: var(--prism-lavender);
+  --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.font-mono,
+.tabular,
+code,
+pre,
+td,
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural micro-grid over matte obsidian canvas */
+.obsidian-micro-grid {
+  background-image:
+    linear-gradient(to right, rgba(196, 176, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 176, 248, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Crisp Analog Film Grain Overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 210px 210px;
+  mix-blend-mode: overlay;
+  opacity: 0.14;
+}
+
+/* Subtle architectural halftone micro-dot texture for featured plates */
+.inkmax-halftone-plate {
+  background-image: radial-gradient(
+    rgba(196, 176, 248, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/* Restrained Atmospheric Edge Sheen (toned down ~65% vs cloudy blobs) */
+@keyframes prism-drift-top {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(1.2%, 0.8%, 0) rotate(-1.5deg) scale(1.02);
+  }
+}
+
+@keyframes prism-drift-bottom {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) rotate(2.5deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.2%, -0.8%, 0) rotate(1deg) scale(1.02);
+  }
+}
+
+.prism-leak-top {
+  background:
+    radial-gradient(36% 60% at 14% 6%, rgba(59, 130, 246, 0.24) 0%, transparent 70%),
+    radial-gradient(32% 56% at 42% 4%, rgba(61, 245, 123, 0.18) 0%, transparent 66%),
+    radial-gradient(36% 58% at 68% 8%, rgba(164, 134, 238, 0.22) 0%, transparent 68%),
+    radial-gradient(34% 56% at 90% 6%, rgba(124, 92, 214, 0.22) 0%, transparent 70%);
+  filter: blur(44px);
+  mix-blend-mode: screen;
+  animation: prism-drift-top 18s ease-in-out infinite;
+}
+
+.prism-leak-bottom {
+  background:
+    radial-gradient(38% 62% at 16% 94%, rgba(59, 130, 246, 0.2) 0%, transparent 70%),
+    radial-gradient(34% 58% at 46% 96%, rgba(61, 245, 123, 0.16) 0%, transparent 66%),
+    radial-gradient(38% 58% at 72% 92%, rgba(164, 134, 238, 0.2) 0%, transparent 68%),
+    radial-gradient(34% 54% at 92% 94%, rgba(203, 184, 249, 0.18) 0%, transparent 70%);
+  filter: blur(48px);
+  mix-blend-mode: screen;
+  animation: prism-drift-bottom 22s ease-in-out infinite;
+}
+
+/* DecodeText character-scramble reveal */
+.inkmax-decode .im-w {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.inkmax-decode .im-c {
+  position: relative;
+}
+
+.inkmax-decode[data-decode="pending"] .im-c,
+.inkmax-decode .im-c[data-g] {
+  -webkit-text-fill-color: transparent;
+}
+
+.inkmax-decode .im-c[data-g]::after {
+  content: attr(data-g);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  text-align: center;
+  -webkit-text-fill-color: #3df57b;
+}
+
+.inkmax-decode .im-hl {
+  color: #cbb8f9;
+}
+
+/* OdometerNumber mechanical rolling digit strip */
+.inkmax-odo {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.inkmax-odo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inkmax-odo-digit {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.inkmax-odo-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d, 0) * -1.15em));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--k, 0) * 26ms);
+}
+
+.inkmax-odo-col span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+
+/* Seamless full-bleed kinetic Merkl marquee */
+@keyframes inkmax-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.inkmax-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: inkmax-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.inkmax-marquee-wrap:hover .inkmax-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Solid Matte Architectural Surfaces & Machined Controls */
+.glass-circle {
+  background-color: #151320;
+  border: 1px solid rgba(196, 176, 248, 0.22);
+  border-radius: 3px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.glass-circle:hover:not(:disabled) {
+  background-color: #1d1a2c;
+  border-color: rgba(164, 134, 238, 0.55);
+}
+
+.glass-panel {
+  background-color: #111019;
+  border: 1px solid rgba(196, 176, 248, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 160ms ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(164, 134, 238, 0.34);
+}
+
+.recessed-cell {
+  background-color: #0c0b12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.pill-cta-white {
+  background-color: #ffffff;
+  color: #0b0a10;
+  border-radius: 3px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pill-cta-white:hover:not(:disabled) {
+  background-color: #c4b0f8;
+  color: #0b0a10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-leak-top,
+  .prism-leak-bottom,
+  .inkmax-marquee-track {
+    animation: none;
+  }
+  .inkmax-odo-col {
+    transition: none;
+  }
+}
+
+::selection {
+  background-color: rgba(164, 134, 238, 0.42);
+  color: #ffffff;
+}
